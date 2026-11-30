@@ -2,8 +2,14 @@
 tool = "imagecli"
 uid = 1503
 
+# NATS image worker — disabled 2026-11-30 (#132). It depends on the NATS hub, the
+# blobstore and the OTEL collector on M₁, all shut down since 2026-09-05 (roxabi-factory
+# archived); the unit had been failing on M₂ since the 2026-11-23 boot. disabled = true:
+# the unit stays in deploy/quadlet/ for manual opt-in (deploy/install.sh); the fleet
+# planner (deploy.sh / cluster_plan.py) skips it.
 [component.gen]
 container = "imagecli-gen.container"
 required_secrets = ["imagecli-nats-gen", "imagecli-blobstore-token"]
 env_file = "~/.roxabi/imagecli/env/gen.env"
 host_roles = ["image-worker"]
+disabled = true
